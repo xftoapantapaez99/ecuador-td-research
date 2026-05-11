@@ -1,0 +1,98 @@
+\documentclass[aspectratio=169]{beamer}
+
+% ============================================================
+% THEME
+% ============================================================
+\usetheme{moloch}
+\molochset{
+  progressbar=foot,
+  block=fill,
+  sectionpage=progressbar,
+  numbering=counter,
+  titlepage=moloch,
+}
+
+% ============================================================
+% IDB COLOR PALETTE
+% ============================================================
+\usepackage{xcolor}
+\definecolor{idbblue}{HTML}{009BDE}
+\definecolor{idbdarkblue}{HTML}{003DA5}
+\definecolor{idbgray}{HTML}{F2F2F2}
+
+% Apply IDB colors to Moloch theme hooks
+% If compile fails with \molochcolors, replace with \setbeamercolor fallback below
+\molochcolors{
+  progressbar fg=idbblue,
+  title separator=idbblue,
+  frametitle bg=idbdarkblue,
+  frametitle fg=white,
+  alerted text=idbblue,
+}
+
+% Fallback (uncomment if \molochcolors fails — older Moloch <v2):
+% \setbeamercolor{frametitle}{bg=idbdarkblue, fg=white}
+% \setbeamercolor{progress bar}{fg=idbblue}
+% \setbeamercolor{alerted text}{fg=idbblue}
+
+% ============================================================
+% FONT: FIRA SANS VIA FONTSPEC (XeLaTeX required)
+% ============================================================
+\usepackage{fontspec}
+\setsansfont[
+  ItalicFont={Fira Sans Light Italic},
+  BoldFont={Fira Sans},
+  BoldItalicFont={Fira Sans Italic}
+]{Fira Sans Light}
+% Note: Moloch v2 does NOT auto-load Fira Sans — manual config required.
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage{booktabs}    % Clean tables: \toprule, \midrule, \bottomrule
+\usepackage{siunitx}     % Number formatting: \num{55.8}, \SI{62.5}{\percent}
+\usepackage{graphicx}    % \includegraphics
+\usepackage{hyperref}    % Hyperlinks (loaded last among packages)
+
+% ============================================================
+% TIKZ (load now — Phase 2 Theory of Change diagram requires all these)
+% ============================================================
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,        % Modern arrow tips (>={Stealth} syntax)
+  positioning,        % Relative node placement: [below=of node]
+  shapes.geometric,   % Rectangle, diamond, ellipse node shapes
+  calc,               % Coordinate arithmetic: ($(A)!0.5!(B)$)
+}
+\usepackage{tikz-cd}  % Causal chain / commutative diagram environments
+
+% ============================================================
+% METADATA
+% ============================================================
+\title{T\&D Infrastructure and Firm Performance in Ecuador}
+\subtitle{Evidence for an IDB Evaluation Engagement}
+\author{Xavier Toapanta-Páez}
+\institute{London School of Economics}
+\date{2026}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% TEST SLIDE — verify theme, colors, and font compile correctly
+\begin{frame}{Theme Verification}
+  \begin{itemize}
+    \item Moloch theme: \textbf{loaded}
+    \item IDB blue (\textcolor{idbblue}{$\blacksquare$}): \texttt{\#009BDE}
+    \item IDB dark blue (\textcolor{idbdarkblue}{$\blacksquare$}): \texttt{\#003DA5}
+    \item Fira Sans: \textbf{bold}, \textit{italic}, regular
+    \item \alert{Alert color} = IDB blue
+  \end{itemize}
+\end{frame}
+
+\end{document}

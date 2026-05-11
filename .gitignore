@@ -1,0 +1,54 @@
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.lb
+
+# Intermediate documents
+*.dvi
+*.xdv
+*-converted-to.*
+
+# Bibliography auxiliary
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Build tool artifacts
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# Beamer-specific
+*.nav
+*.pre
+*.snm
+*.vrb
+
+# Compiled output (commit manually as release artifact)
+pitch/output/pitch.pdf
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# R output (large data files — keep only copied figures)
+*.RData
+*.Rhistory
+*.rds
+
+# minted cache
+_minted*
