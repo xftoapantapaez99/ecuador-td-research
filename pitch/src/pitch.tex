@@ -4,13 +4,8 @@
 % THEME
 % ============================================================
 \usetheme{moloch}
-\molochset{
-  progressbar=foot,
-  block=fill,
-  sectionpage=progressbar,
-  numbering=counter,
-  titlepage=moloch,
-}
+\setbeamertemplate{progress bar in head/foot}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
 
 % ============================================================
 % IDB COLOR PALETTE
@@ -20,20 +15,12 @@
 \definecolor{idbdarkblue}{HTML}{003DA5}
 \definecolor{idbgray}{HTML}{F2F2F2}
 
-% Apply IDB colors to Moloch theme hooks
-% If compile fails with \molochcolors, replace with \setbeamercolor fallback below
-\molochcolors{
-  progressbar fg=idbblue,
-  title separator=idbblue,
-  frametitle bg=idbdarkblue,
-  frametitle fg=white,
-  alerted text=idbblue,
-}
-
-% Fallback (uncomment if \molochcolors fails — older Moloch <v2):
-% \setbeamercolor{frametitle}{bg=idbdarkblue, fg=white}
-% \setbeamercolor{progress bar}{fg=idbblue}
-% \setbeamercolor{alerted text}{fg=idbblue}
+% IDB color application (compatible with Moloch <v2 on Overleaf)
+\setbeamercolor{frametitle}{bg=idbdarkblue, fg=white}
+\setbeamercolor{progress bar}{fg=idbblue, bg=idbgray}
+\setbeamercolor{title separator}{fg=idbblue}
+\setbeamercolor{alerted text}{fg=idbblue}
+\setbeamercolor{structure}{fg=idbdarkblue}
 
 % ============================================================
 % FONT: FIRA SANS VIA FONTSPEC (XeLaTeX required)
