@@ -165,4 +165,199 @@
   \end{columns}
 \end{frame}
 
+% ============================================================
+% SLIDE 6: Theory of Change (TOC-01, TOC-02)
+% ============================================================
+\begin{frame}{Theory of Change: T\&D Infrastructure to Firm Outcomes}
+  \begin{center}
+  \begin{tikzpicture}[node distance=0.4cm and 0.5cm]
+
+    % Main chain nodes
+    \node[draw, fill=idbdarkblue, text=white, rounded corners,
+          minimum width=2.6cm, minimum height=1.1cm,
+          align=center, font=\small] (inv)
+          {T\&D\\Investment};
+
+    \node[draw, fill=idbdarkblue, text=white, rounded corners,
+          minimum width=2.6cm, minimum height=1.1cm,
+          align=center, font=\small, right=0.6cm of inv] (grid)
+          {Grid Reliability\\+ Capacity};
+
+    \node[draw, fill=idbdarkblue, text=white, rounded corners,
+          minimum width=2.6cm, minimum height=1.1cm,
+          align=center, font=\small, right=0.6cm of grid] (sector)
+          {Energy-Intensive\\Sector Growth};
+
+    \node[draw, fill=idbdarkblue, text=white, rounded corners,
+          minimum width=2.6cm, minimum height=1.1cm,
+          align=center, font=\small, right=0.6cm of sector] (firm)
+          {Firm Productivity\\+ Wages};
+
+    % Main chain arrows
+    \draw[->, thick, color=idbblue, >=Stealth] (inv) -- (grid);
+    \draw[->, thick, color=idbblue, >=Stealth] (grid) -- (sector);
+    \draw[->, thick, color=idbblue, >=Stealth] (sector) -- (firm);
+
+    % Crossed-out generation node (above the chain, between inv and grid)
+    \node[draw, fill=gray!20, text=gray!60, rounded corners,
+          minimum width=2.6cm, minimum height=1.0cm,
+          align=center, font=\small,
+          above=0.8cm of grid] (gen)
+          {Generation\\(flat/unchanged)};
+
+    % Cross-out decoration over generation node
+    \node[cross out, draw=gray!70, line width=2pt,
+          fit=(gen), inner sep=2pt] {};
+
+    % Dashed arrow from inv upward to show generation NOT the path
+    \draw[->, dashed, gray!60, >=Stealth] (inv.north) -- (gen.west);
+
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.4em}
+  \begin{center}
+    {\footnotesize Generation output was stable 2010--2022 --- productivity gains are attributable to T\&D alone}
+  \end{center}
+\end{frame}
+
+% ============================================================
+% SLIDE 7: Data Description (DAT-01)
+% ============================================================
+\begin{frame}{Data: SRI Firm Panel Matched to Infrastructure Rollout}
+  \begin{columns}[t]
+    \column{0.48\textwidth}
+      \textbf{Firm outcomes (SRI tax authority)}
+      \begin{itemize}
+        \item Annual declarations: sales, wages, value added by firm
+        \item Aggregated to parish level
+        \item 2010--2022 panel
+        \item Formal-sector firms only
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Infrastructure rollout}
+      \begin{itemize}
+        \item \textbf{153} generation centrales
+        \item \textbf{750} distribution subestaciones
+        \item \textbf{107} transmission l\'{i}neas
+        \item Parish-year treatment indicators
+        \item Source: ARCONEL / MEER administrative records
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% SLIDE 8: Descriptive Statistics (DAT-02)
+% ============================================================
+\begin{frame}{Ecuador's Grid and Firm Panel at a Glance}
+  \begin{columns}[t]
+    \column{0.48\textwidth}
+      \textbf{Grid expansion}
+      \begin{itemize}
+        \item Subestaciones: rapid rollout post-2013
+        \item Coverage reached Amazonian parishes by 2018
+        \item Staggered timing creates variation for identification
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{Firm panel}
+      \begin{itemize}
+        \item $\sim$1,000 parishes in the balanced panel
+        \item Broad sector coverage: commerce, manufacturing, mining, services
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Treatment timing}
+      \begin{itemize}
+        \item Subestaci\'{o}n arrivals: 2011--2020
+        \item Never-treated parishes serve as comparison group
+        \item Pre-treatment trends verified (see event study)
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{Outcomes}
+      \begin{itemize}
+        \item Sales, wages, value added --- all in log form
+        \item Distribution right-skewed; log transformation stabilises variance
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% SLIDE 9: Identification Strategy (DAT-03)
+% ============================================================
+\begin{frame}{Identification: A Natural Experiment in Grid Rollout}
+  \begin{itemize}
+    \item Ecuador did not upgrade all parishes at once --- grid expansion was \textbf{staggered across years and regions}
+    \vspace{0.4em}
+    \item Parishes that received a substation upgrade are compared to \textbf{similar parishes not yet treated} at the time of upgrade
+    \vspace{0.4em}
+    \item The staggered rollout creates a \textbf{natural experiment}: parishes are similar in pre-treatment firm outcomes and trends, but differ in when infrastructure arrived
+    \vspace{0.4em}
+    \item We exploit this variation to isolate the causal effect of T\&D access --- \textbf{not correlation}, not selection into treatment
+    \vspace{0.4em}
+    \item Pre-treatment trends are verified empirically --- the next slide shows the flat pre-period
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+% SLIDE 10: Pre-Trends Event Study (DAT-04)
+% ============================================================
+\begin{frame}{Pre-Trends: No Differential Trends Before Grid Arrival}
+  \begin{center}
+    \includegraphics[height=0.75\textheight, keepaspectratio]{../figures/cs_event_study_has_substation.png}
+  \end{center}
+  \vspace{-0.3em}
+  \begin{center}
+    {\footnotesize Estimates near zero before treatment (year 0) confirm parallel trends assumption}
+  \end{center}
+\end{frame}
+
+% ============================================================
+% SLIDE 11: Main Results (DAT-05)
+% ============================================================
+\begin{frame}{Main Results: Substations Drive Firm Productivity}
+  \begin{columns}[c]
+    \column{0.62\textwidth}
+      \begin{center}
+        \includegraphics[height=0.75\textheight, keepaspectratio]{../figures/cs_did_has_substation.png}
+      \end{center}
+    \column{0.35\textwidth}
+      \textbf{Back-of-envelope:}\\[0.5em]
+      A parish gaining a substation sees firm sales \alert{roughly double} over 5 years\\[0.8em]
+      \textbf{Additional finding:}\\[0.3em]
+      Substations associated with equity wage premium of \alert{+37\%} for lower-wage firms
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% SLIDE 12: Sector Heterogeneity (DAT-06)
+% ============================================================
+\begin{frame}{Heterogeneity: Mining, Commerce, and Manufacturing Gain Most}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+      \begin{center}
+        \includegraphics[height=0.72\textheight, keepaspectratio]{../figures/cs_did_has_any_grid.png}
+      \end{center}
+    \column{0.42\textwidth}
+      \textbf{Regional patterns:}
+      \begin{itemize}
+        \item \textbf{Zamora Chinchipe} --- mining sector gains dominate; energy-intensive extraction becomes viable
+        \vspace{0.3em}
+        \item \textbf{Guayaquil region} --- commerce and manufacturing respond strongly; largest firm cluster
+        \vspace{0.3em}
+        \item \textbf{Esmeraldas} --- coastal industry benefits from expanded transmission reach
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% SLIDE 13: Appendix Placeholder (Phase 3 content)
+% ============================================================
+\appendix
+
+\begin{frame}{Appendix}
+  \begin{center}
+    {\large Robustness checks and full coefficient tables}\\[1em]
+    {\normalsize Available on request}\\[0.5em]
+    {\small (Callaway-Sant'Anna ATT estimates by cohort, placebo tests, alternative infrastructure definitions)}
+  \end{center}
+\end{frame}
+
 \end{document}
