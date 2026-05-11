@@ -50,6 +50,7 @@
   positioning,        % Relative node placement: [below=of node]
   shapes.geometric,   % Rectangle, diamond, ellipse node shapes
   calc,               % Coordinate arithmetic: ($(A)!0.5!(B)$)
+  shapes.misc,        % cross out, forbidden sign — needed for ToC generation node
 }
 \usepackage{tikz-cd}  % Causal chain / commutative diagram environments
 
@@ -69,17 +70,6 @@
 
 \begin{frame}
   \titlepage
-\end{frame}
-
-% TEST SLIDE — verify theme, colors, and font compile correctly
-\begin{frame}{Theme Verification}
-  \begin{itemize}
-    \item Moloch theme: \textbf{loaded}
-    \item IDB blue (\textcolor{idbblue}{$\blacksquare$}): \texttt{\#009BDE}
-    \item IDB dark blue (\textcolor{idbdarkblue}{$\blacksquare$}): \texttt{\#003DA5}
-    \item Fira Sans: \textbf{bold}, \textit{italic}, regular
-    \item \alert{Alert color} = IDB blue
-  \end{itemize}
 \end{frame}
 
 \end{document}
